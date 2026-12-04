@@ -75,12 +75,31 @@ public class BillingRequestService {
      * 
      * <em>BACS and SEPA schemes</em> <a href=
      * "https://hub.gocardless.com/s/article/Introduction-to-Payer-Name-Verification?language=en_GB">Payer
-     * Name Verification</a> is enabled by default for UK and Eurozone based bank accounts, meaning
-     * we verify the account holder name and bank account number/IBAN match the details held by the
-     * relevant bank. If there is no match, the endpoint will return a 422 - validation error on
-     * account_holder_name: "Account holder name does not match bank account details provided".
-     * Testing instructions are <a href=
-     * "https://docs.gocardless.com/docs/developer-resources/scenario-simulators#payer-name-verification">here</a>
+     * Name Verification</a> checks that the account holder name matches the bank account
+     * number/IBAN held by the relevant bank.
+     * 
+     * <ul>
+     * <li>Bacs (UK): enabled by default. To opt out, contact support or your account manager.</li>
+     * <li>SEPA (Eurozone): not enabled by default. To turn it on, contact support or your account
+     * manager. Until then, the check runs in the background and never affects the request.</li>
+     * </ul>
+     * If there is no match, the endpoint will return a 422 - validation error on
+     * account_holder_name: "Account holder name does not match bank account details provided". A
+     * close match, or a check that cannot be completed, does not block the request. Whether a name
+     * counts as a close match is decided by the payer's bank, so it can vary from bank to bank.
+     * 
+     * Where a check was performed during the request, the result is returned in
+     * <code>payer_name_verification_result</code> on <code>resources.customer_bank_account</code>,
+     * as <code>full</code>, <code>close</code> or <code>cannot_perform_verification</code>. The
+     * field is omitted if no check was performed.
+     * 
+     * <em>Sandbox:</em> Payer Name Verification is simulated in sandbox rather than run against the
+     * bank. To trigger each result, use the test bank details from the <a href=
+     * "https://docs.gocardless.com/docs/developer-resources/scenario-simulators#payer-name-verification">testing
+     * instructions</a> and set <code>account_holder_name</code> to <code>full match</code>,
+     * <code>close
+    * match</code>, <code>no match</code> or <code>cannot perform verification</code> (not case
+     * sensitive). With any other name, no check is performed.
      */
     public BillingRequestCollectBankAccountRequest collectBankAccount(String identity) {
         return new BillingRequestCollectBankAccountRequest(httpClient, identity);
@@ -2615,12 +2634,31 @@ public class BillingRequestService {
      * 
      * <em>BACS and SEPA schemes</em> <a href=
      * "https://hub.gocardless.com/s/article/Introduction-to-Payer-Name-Verification?language=en_GB">Payer
-     * Name Verification</a> is enabled by default for UK and Eurozone based bank accounts, meaning
-     * we verify the account holder name and bank account number/IBAN match the details held by the
-     * relevant bank. If there is no match, the endpoint will return a 422 - validation error on
-     * account_holder_name: "Account holder name does not match bank account details provided".
-     * Testing instructions are <a href=
-     * "https://docs.gocardless.com/docs/developer-resources/scenario-simulators#payer-name-verification">here</a>
+     * Name Verification</a> checks that the account holder name matches the bank account
+     * number/IBAN held by the relevant bank.
+     * 
+     * <ul>
+     * <li>Bacs (UK): enabled by default. To opt out, contact support or your account manager.</li>
+     * <li>SEPA (Eurozone): not enabled by default. To turn it on, contact support or your account
+     * manager. Until then, the check runs in the background and never affects the request.</li>
+     * </ul>
+     * If there is no match, the endpoint will return a 422 - validation error on
+     * account_holder_name: "Account holder name does not match bank account details provided". A
+     * close match, or a check that cannot be completed, does not block the request. Whether a name
+     * counts as a close match is decided by the payer's bank, so it can vary from bank to bank.
+     * 
+     * Where a check was performed during the request, the result is returned in
+     * <code>payer_name_verification_result</code> on <code>resources.customer_bank_account</code>,
+     * as <code>full</code>, <code>close</code> or <code>cannot_perform_verification</code>. The
+     * field is omitted if no check was performed.
+     * 
+     * <em>Sandbox:</em> Payer Name Verification is simulated in sandbox rather than run against the
+     * bank. To trigger each result, use the test bank details from the <a href=
+     * "https://docs.gocardless.com/docs/developer-resources/scenario-simulators#payer-name-verification">testing
+     * instructions</a> and set <code>account_holder_name</code> to <code>full match</code>,
+     * <code>close
+    * match</code>, <code>no match</code> or <code>cannot perform verification</code> (not case
+     * sensitive). With any other name, no check is performed.
      */
     public static final class BillingRequestCollectBankAccountRequest
             extends PostRequest<BillingRequest> {

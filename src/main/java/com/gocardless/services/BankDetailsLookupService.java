@@ -24,11 +24,30 @@ public class BankDetailsLookupService {
      * Performs a bank details lookup. As part of the lookup, a modulus check and reachability check
      * are performed.
      * 
-     * For UK or Eurozone-based bank accounts, where an account holder name is provided (and an
-     * account number, a sort code or an IBAN are already present), we verify that the account
-     * holder name and bank account number match the details held by the relevant bank. If there is
-     * no match, the endpoint will return a 422 - validation error on account_holder_name: "Account
-     * holder name does not match bank account details provided".
+     * For UK (Bacs) and Eurozone (SEPA) bank accounts, where an account holder name is provided
+     * (and an account number, a sort code or an IBAN are already present), we run Payer Name
+     * Verification to check that the account holder name matches the bank account details held by
+     * the relevant bank. If there is no match, the endpoint will return a 422 - validation error on
+     * account_holder_name: "Account holder name does not match bank account details provided".
+     * 
+     * Otherwise, the result is returned in <code>payer_name_verification_result</code>:
+     * 
+     * <ul>
+     * <li><code>full</code>: the name matches the name held by the bank.</li>
+     * <li><code>close</code>: the name is a close but not exact match. Whether a name counts as
+     * close is decided by the payer's bank, so it can vary from bank to bank.</li>
+     * <li><code>cannot_perform_verification</code>: the check was attempted but could not be
+     * completed, for example because the bank does not support it or did not respond in time.</li>
+     * <li><code>null</code>: no check was performed, because the scheme does not support Payer Name
+     * Verification or no account holder name was provided.</li>
+     * </ul>
+     * <em>Sandbox:</em> Payer Name Verification is simulated in sandbox rather than run against the
+     * bank. To trigger each result, use the test bank details from the <a href=
+     * "https://docs.gocardless.com/docs/developer-resources/scenario-simulators#payer-name-verification">testing
+     * instructions</a> and set <code>account_holder_name</code> to <code>full match</code>,
+     * <code>close
+    * match</code>, <code>no match</code> or <code>cannot perform verification</code> (not case
+     * sensitive). With any other name, no check is performed.
      * 
      * If your request returns an
      * <a href="https://docs.gocardless.com/docs/api-reference/responses-and-errors">error</a> or
@@ -58,11 +77,30 @@ public class BankDetailsLookupService {
      * Performs a bank details lookup. As part of the lookup, a modulus check and reachability check
      * are performed.
      * 
-     * For UK or Eurozone-based bank accounts, where an account holder name is provided (and an
-     * account number, a sort code or an IBAN are already present), we verify that the account
-     * holder name and bank account number match the details held by the relevant bank. If there is
-     * no match, the endpoint will return a 422 - validation error on account_holder_name: "Account
-     * holder name does not match bank account details provided".
+     * For UK (Bacs) and Eurozone (SEPA) bank accounts, where an account holder name is provided
+     * (and an account number, a sort code or an IBAN are already present), we run Payer Name
+     * Verification to check that the account holder name matches the bank account details held by
+     * the relevant bank. If there is no match, the endpoint will return a 422 - validation error on
+     * account_holder_name: "Account holder name does not match bank account details provided".
+     * 
+     * Otherwise, the result is returned in <code>payer_name_verification_result</code>:
+     * 
+     * <ul>
+     * <li><code>full</code>: the name matches the name held by the bank.</li>
+     * <li><code>close</code>: the name is a close but not exact match. Whether a name counts as
+     * close is decided by the payer's bank, so it can vary from bank to bank.</li>
+     * <li><code>cannot_perform_verification</code>: the check was attempted but could not be
+     * completed, for example because the bank does not support it or did not respond in time.</li>
+     * <li><code>null</code>: no check was performed, because the scheme does not support Payer Name
+     * Verification or no account holder name was provided.</li>
+     * </ul>
+     * <em>Sandbox:</em> Payer Name Verification is simulated in sandbox rather than run against the
+     * bank. To trigger each result, use the test bank details from the <a href=
+     * "https://docs.gocardless.com/docs/developer-resources/scenario-simulators#payer-name-verification">testing
+     * instructions</a> and set <code>account_holder_name</code> to <code>full match</code>,
+     * <code>close
+    * match</code>, <code>no match</code> or <code>cannot perform verification</code> (not case
+     * sensitive). With any other name, no check is performed.
      * 
      * If your request returns an
      * <a href="https://docs.gocardless.com/docs/api-reference/responses-and-errors">error</a> or
@@ -93,7 +131,7 @@ public class BankDetailsLookupService {
 
         /**
          * The account holder name associated with the account number (if available). If provided
-         * and the country code is GB, a payer name verification will be performed.
+         * for a UK or Eurozone bank account, Payer Name Verification is performed.
          */
         public BankDetailsLookupCreateRequest withAccountHolderName(String accountHolderName) {
             this.accountHolderName = accountHolderName;
