@@ -1,6 +1,18 @@
 <!-- This file is generated, please add to it using `knope document-change` in the client-library-templates repo -->
 # Changelog
 
+## 9.23.0 (2026-12-04)
+
+### Features
+
+- Add `POST /customers/{id}/date_of_birth` to submit a customer's date of birth in response to a `request_for_information_required` event
+
+## 9.22.1 (2026-12-04)
+
+### Fixes
+
+- Correct Payer Name Verification wording for Collect bank account details and Bank Details Lookups, and document sandbox behaviour
+
 ## 9.22.0 (2026-11-18)
 
 ### Features

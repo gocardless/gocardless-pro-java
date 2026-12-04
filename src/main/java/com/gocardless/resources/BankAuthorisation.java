@@ -28,7 +28,7 @@ public class BankAuthorisation {
     private String url;
 
     /**
-     * Type of authorisation, can be either 'mandate' or 'payment'.
+     * Type of authorisation, can be 'mandate', 'payment' or 'ais'.
      */
     public AuthorisationType getAuthorisationType() {
         return authorisationType;
@@ -126,7 +126,8 @@ public class BankAuthorisation {
     public enum AuthorisationType {
         @SerializedName("mandate")
         MANDATE, @SerializedName("payment")
-        PAYMENT, @SerializedName("unknown")
+        PAYMENT, @SerializedName("ais")
+        AIS, @SerializedName("unknown")
         UNKNOWN
     }
 

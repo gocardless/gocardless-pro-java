@@ -67,7 +67,7 @@ public class BillingRequestWithAction {
         private String url;
 
         /**
-         * Type of authorisation, can be either 'mandate' or 'payment'.
+         * Type of authorisation, can be 'mandate', 'payment' or 'ais'.
          */
         public AuthorisationType getAuthorisationType() {
             return authorisationType;
@@ -165,7 +165,8 @@ public class BillingRequestWithAction {
         public enum AuthorisationType {
             @SerializedName("mandate")
             MANDATE, @SerializedName("payment")
-            PAYMENT, @SerializedName("unknown")
+            PAYMENT, @SerializedName("ais")
+            AIS, @SerializedName("unknown")
             UNKNOWN
         }
 
@@ -665,14 +666,16 @@ public class BillingRequestWithAction {
                     OPEN_BANKING_GATEWAY_PIS, @SerializedName("open_banking_gateway_ais")
                     OPEN_BANKING_GATEWAY_AIS, @SerializedName("bankid_ais")
                     BANKID_AIS, @SerializedName("bank_pay_recurring")
-                    BANK_PAY_RECURRING, @SerializedName("unknown")
+                    BANK_PAY_RECURRING, @SerializedName("ais")
+                    AIS, @SerializedName("unknown")
                     UNKNOWN
                 }
 
                 public enum AuthorisationType {
                     @SerializedName("payment")
                     PAYMENT, @SerializedName("mandate")
-                    MANDATE, @SerializedName("unknown")
+                    MANDATE, @SerializedName("ais")
+                    AIS, @SerializedName("unknown")
                     UNKNOWN
                 }
             }

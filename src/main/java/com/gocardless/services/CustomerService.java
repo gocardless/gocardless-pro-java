@@ -76,6 +76,31 @@ public class CustomerService {
     }
 
     /**
+     * Submits the date of birth of a customer, in response to a
+     * <code>request_for_information_required</code> event. Only available to organisations enabled
+     * for this by GoCardless, and only with an API key. Returns the customer. Submitting again when
+     * a date of birth is already held for the customer also returns 200 and changes nothing, so the
+     * event can be handled idempotently.
+     * 
+     * This fails with:
+     * 
+     * <ul>
+     * <li><code>date_of_birth_not_requested</code> if no date of birth has been requested for the
+     * customer, or the organisation is not enabled.</li>
+     * <li><code>date_of_birth_request_closed</code> if the request has finished (answered, expired
+     * or cancelled).</li>
+     * <li><code>validation_failed</code> if the date is in the future or before 1900-01-01.</li>
+     * <li>an <code>invalid_api_usage</code> error (422) on <code>date_of_birth</code> if the date
+     * is not a valid ISO 8601 calendar date (YYYY-MM-DD).</li>
+     * <li>an <code>invalid_api_usage</code> error (400, invalid document structure) if the request
+     * contains any field other than <code>date_of_birth</code>.</li>
+     * </ul>
+     */
+    public CustomerSubmitDateOfBirthRequest submitDateOfBirth(String identity) {
+        return new CustomerSubmitDateOfBirthRequest(httpClient, identity);
+    }
+
+    /**
      * Request class for {@link CustomerService#create }.
      *
      * Creates a new customer object.
@@ -892,6 +917,85 @@ public class CustomerService {
         @Override
         protected String getPathTemplate() {
             return "customers/:identity";
+        }
+
+        @Override
+        protected String getEnvelope() {
+            return "customers";
+        }
+
+        @Override
+        protected Class<Customer> getResponseClass() {
+            return Customer.class;
+        }
+
+        @Override
+        protected boolean hasBody() {
+            return true;
+        }
+
+        @Override
+        protected String getRequestEnvelope() {
+            return "data";
+        }
+    }
+
+    /**
+     * Request class for {@link CustomerService#submitDateOfBirth }.
+     *
+     * Submits the date of birth of a customer, in response to a
+     * <code>request_for_information_required</code> event. Only available to organisations enabled
+     * for this by GoCardless, and only with an API key. Returns the customer. Submitting again when
+     * a date of birth is already held for the customer also returns 200 and changes nothing, so the
+     * event can be handled idempotently.
+     * 
+     * This fails with:
+     * 
+     * <ul>
+     * <li><code>date_of_birth_not_requested</code> if no date of birth has been requested for the
+     * customer, or the organisation is not enabled.</li>
+     * <li><code>date_of_birth_request_closed</code> if the request has finished (answered, expired
+     * or cancelled).</li>
+     * <li><code>validation_failed</code> if the date is in the future or before 1900-01-01.</li>
+     * <li>an <code>invalid_api_usage</code> error (422) on <code>date_of_birth</code> if the date
+     * is not a valid ISO 8601 calendar date (YYYY-MM-DD).</li>
+     * <li>an <code>invalid_api_usage</code> error (400, invalid document structure) if the request
+     * contains any field other than <code>date_of_birth</code>.</li>
+     * </ul>
+     */
+    public static final class CustomerSubmitDateOfBirthRequest extends PostRequest<Customer> {
+        @PathParam
+        private final String identity;
+        private String dateOfBirth;
+
+        /**
+         * Customer's date of birth, in ISO 8601 format (YYYY-MM-DD).
+         */
+        public CustomerSubmitDateOfBirthRequest withDateOfBirth(String dateOfBirth) {
+            this.dateOfBirth = dateOfBirth;
+            return this;
+        }
+
+        private CustomerSubmitDateOfBirthRequest(HttpClient httpClient, String identity) {
+            super(httpClient);
+            this.identity = identity;
+        }
+
+        public CustomerSubmitDateOfBirthRequest withHeader(String headerName, String headerValue) {
+            this.addHeader(headerName, headerValue);
+            return this;
+        }
+
+        @Override
+        protected Map<String, String> getPathParams() {
+            ImmutableMap.Builder<String, String> params = ImmutableMap.builder();
+            params.put("identity", identity);
+            return params.build();
+        }
+
+        @Override
+        protected String getPathTemplate() {
+            return "customers/:identity/date_of_birth";
         }
 
         @Override

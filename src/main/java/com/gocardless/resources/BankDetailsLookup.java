@@ -60,8 +60,8 @@ public class BankDetailsLookup {
      * participating in the verification scheme, the account not being eligible for verification
      * (e.g. the account holder has opted out), or the bank details not being resolvable, among
      * others.</li>
-     * <li><code>null</code>: Verification was not triggered. Either PNV is not supported for the
-     * scheme, or PNV feature is disabled for your organisation.</li>
+     * <li><code>null</code>: No check was performed, because the scheme does not support Payer Name
+     * Verification or no account holder name was provided.</li>
      * </ul>
      */
     public PayerNameVerificationResult getPayerNameVerificationResult() {
