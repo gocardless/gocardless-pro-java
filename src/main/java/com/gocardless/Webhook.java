@@ -77,6 +77,10 @@ public class Webhook {
      */
     public static boolean isValidSignature(String requestBody, String signatureHeader,
             String webhookEndpointSecret) {
+        // A missing `Webhook-Signature` header is null
+        if (signatureHeader == null) {
+            return false;
+        }
         String computedSignature = new HmacUtils(HmacAlgorithms.HMAC_SHA_256, webhookEndpointSecret)
                 .hmacHex(requestBody);
         return MessageDigest.isEqual(signatureHeader.getBytes(), computedSignature.getBytes());
