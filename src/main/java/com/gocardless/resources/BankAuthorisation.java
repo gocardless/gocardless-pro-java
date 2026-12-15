@@ -111,6 +111,9 @@ public class BankAuthorisation {
      * parameter <code>id=BRF123</code>.
      * 
      * Defaults to <code>https://pay.gocardless.com/billing/static/thankyou</code>.
+     * 
+     * Any other query parameters included in the URL are subject to change and are intended for
+     * internal GoCardless use only.
      */
     public String getRedirectUri() {
         return redirectUri;
