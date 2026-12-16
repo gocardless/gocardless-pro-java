@@ -38,6 +38,7 @@ public class MandateImportEntry {
 
     private String createdAt;
     private Links links;
+    private String mandateReference;
     private Map<String, Object> processingErrors;
     private String recordIdentifier;
 
@@ -55,6 +56,15 @@ public class MandateImportEntry {
      */
     public Links getLinks() {
         return links;
+    }
+
+    /**
+     * The reference of the mandate which was created when the mandate import was processed. Use it,
+     * together with <code>links[mandate]</code>, to match each entry to its new GoCardless mandate.
+     * <code>null</code> if the entry has not been processed successfully.
+     */
+    public String getMandateReference() {
+        return mandateReference;
     }
 
     /**
