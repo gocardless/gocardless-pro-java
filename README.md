@@ -14,14 +14,14 @@ With Maven:
 <dependency>
     <groupId>com.gocardless</groupId>
     <artifactId>gocardless-pro</artifactId>
-    <version>9.23.2</version>
+    <version>9.24.0</version>
 </dependency>
 ```
 
 With Gradle:
 
 ```
-implementation 'com.gocardless:gocardless-pro:9.23.2'
+implementation 'com.gocardless:gocardless-pro:9.24.0'
 ```
 
 ## Initializing the client
