@@ -167,6 +167,8 @@ public class Mandate {
      * customer</li>
      * <li><code>pending_submission</code>: the mandate has not yet been submitted to the customer's
      * bank</li>
+     * <li><code>pending_migration</code>: the mandate has been migrated to GoCardless and is
+     * waiting submission</li>
      * <li><code>submitted</code>: the mandate has been submitted to the customer's bank but has not
      * been processed yet</li>
      * <li><code>active</code>: the mandate has been successfully set up by the customer's bank</li>
@@ -238,7 +240,8 @@ public class Mandate {
         EXPIRED, @SerializedName("consumed")
         CONSUMED, @SerializedName("blocked")
         BLOCKED, @SerializedName("suspended_by_payer")
-        SUSPENDED_BY_PAYER, @SerializedName("unknown")
+        SUSPENDED_BY_PAYER, @SerializedName("pending_migration")
+        PENDING_MIGRATION, @SerializedName("unknown")
         UNKNOWN
     }
 
