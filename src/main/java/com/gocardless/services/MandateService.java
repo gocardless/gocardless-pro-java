@@ -561,7 +561,8 @@ public class MandateService {
             EXPIRED, @SerializedName("consumed")
             CONSUMED, @SerializedName("blocked")
             BLOCKED, @SerializedName("suspended_by_payer")
-            SUSPENDED_BY_PAYER, @SerializedName("unknown")
+            SUSPENDED_BY_PAYER, @SerializedName("pending_migration")
+            PENDING_MIGRATION, @SerializedName("unknown")
             UNKNOWN;
 
             @Override
